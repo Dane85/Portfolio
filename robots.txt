@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danewatts.com/sitemap.xml
