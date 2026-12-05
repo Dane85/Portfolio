@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,203 +16,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f5f3ee;
-    --surface: #fffdf9;
-    --ink: #17171a;
-    --muted: #5d5b57;
-    --faint: #6f6c67;
-    --line: #e2ded6;
-    --accent: #b42318;
-    --accent-ink: #ffffff;
-    --accent-soft: #f6e3e0;
-    --radius: 14px;
-    --max: 1080px;
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111113; --surface: #19191c; --ink: #ecebe7; --muted: #a9a6a0; --faint: #8a8781;
-      --line: #2a2a2e; --accent: #ff5d4f; --accent-ink: #1a0d0b; --accent-soft: #2b1715;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #111113; --surface: #19191c; --ink: #ecebe7; --muted: #a9a6a0; --faint: #8a8781;
-    --line: #2a2a2e; --accent: #ff5d4f; --accent-ink: #1a0d0b; --accent-soft: #2b1715;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  img, svg { display: block; max-width: 100%; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 50; }
-  .skip:focus { left: 8px; }
-
-  /* Header */
-  header.site {
-    position: sticky; top: 0; z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
-  .brand .belt { width: 26px; height: 10px; border-radius: 2px; background: var(--ink); position: relative; }
-  .brand .belt::after { content: ""; position: absolute; right: 4px; top: 0; bottom: 0; width: 9px; background: var(--accent); border-left: 2px solid var(--bg); border-right: 2px solid var(--bg); }
-  nav.main { display: none; gap: 22px; font-size: 15px; }
-  nav.main a { text-decoration: none; color: var(--muted); }
-  nav.main a:hover { color: var(--ink); }
-  .actions { display: flex; align-items: center; gap: 8px; }
-  .icon-btn {
-    width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
-    color: var(--ink); display: inline-grid; place-items: center; cursor: pointer;
-  }
-  .icon-btn svg { width: 18px; height: 18px; }
-  .menu-btn { display: inline-grid; }
-  @media (min-width: 900px) { nav.main { display: flex; } .menu-btn { display: none; } }
-  .drawer { display: none; border-top: 1px solid var(--line); padding: 8px 0 16px; }
-  .drawer.open { display: grid; }
-  .drawer a { padding: 10px 0; text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--line); }
-  @media (min-width: 900px) { .drawer, .drawer.open { display: none; } }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px;
-    font: 600 15px/1 var(--sans); text-decoration: none; border: 1px solid var(--ink); cursor: pointer;
-  }
-  .btn-primary { background: var(--ink); color: var(--bg); }
-  .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .btn-ghost { background: transparent; color: var(--ink); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .btn svg { width: 16px; height: 16px; }
-
-  /* Hero */
-  .hero { padding: 56px 0 40px; }
-  @media (min-width: 900px) { .hero { padding: 96px 0 72px; } }
-  .hero-grid { display: grid; gap: 40px; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.45fr 1fr; gap: 64px; align-items: end; } }
-  .kicker { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
-  h1 {
-    font: 400 clamp(56px, 11vw, 112px)/0.92 var(--serif); letter-spacing: -0.02em; margin: 0 0 22px;
-  }
-  h1 em { font-style: italic; color: var(--accent); }
-  .lede { font-size: clamp(19px, 2.4vw, 22px); line-height: 1.5; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
-  .lede strong { color: var(--ink); font-weight: 600; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .facts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px; margin: 0; }
-  .facts div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .facts div:last-child { border-bottom: 0; }
-  .facts dt { font: 500 11px/1.9 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
-  .facts dd { margin: 0; font-weight: 500; }
-  .facts dd span { display: block; color: var(--muted); font-weight: 400; font-size: 14px; }
-
-  /* Sections */
-  section.block { padding: 56px 0; border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { section.block { padding: 88px 0; } }
-  .sec-head { display: grid; gap: 8px; margin-bottom: 36px; }
-  @media (min-width: 900px) { .sec-head { grid-template-columns: 220px 1fr; gap: 48px; align-items: baseline; } }
-  .sec-num { font: 500 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
-  h2 { font: 400 clamp(36px, 6vw, 56px)/1.02 var(--serif); letter-spacing: -0.015em; margin: 0; }
-  .sec-body { display: grid; gap: 0; }
-  @media (min-width: 900px) { .sec-body { grid-template-columns: 220px 1fr; gap: 48px; } .sec-body > .aside { padding-top: 6px; } }
-  .aside p { margin: 0; color: var(--muted); font-size: 15px; }
-  @media (max-width: 899px) { .sec-body > .aside { margin-bottom: 24px; } }
-  p { margin: 0 0 16px; }
-  .muted { color: var(--muted); }
-
-  /* Timeline */
-  .roles { list-style: none; margin: 0; padding: 0; }
-  .role { padding: 26px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
-  .role:first-child { padding-top: 0; }
-  .role:last-child { border-bottom: 0; }
-  .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
-  .role h3 { font: 600 20px/1.3 var(--sans); margin: 0; letter-spacing: -0.01em; }
-  .when { font: 500 13px/1 var(--mono); color: var(--faint); white-space: nowrap; }
-  .org { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
-  .role ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink); }
-  .role li { margin: 4px 0; }
-  .role li::marker { color: var(--accent); }
-  .now { display: inline-block; font: 600 11px/1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); padding: 5px 8px; border-radius: 6px; margin-left: 8px; vertical-align: 3px; }
-
-  /* Cards */
-  .cards { display: grid; gap: 14px; }
-  @media (min-width: 720px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-  .card h3 { font: 600 18px/1.3 var(--sans); margin: 0; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .card .tag { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
-  .card a.more { margin-top: auto; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--accent); }
-  .card a.more:hover { text-decoration: underline; }
-
-  /* Education */
-  .degree { font: 600 20px/1.35 var(--sans); margin: 0 0 4px; }
-  .courses { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  @media (min-width: 720px) { .courses { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
-  .courses li { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .courses code { font: 500 13px/1.6 var(--mono); color: var(--faint); }
-  .courses .ip { color: var(--accent); font-weight: 600; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .chips li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
-  .skill-groups { display: grid; gap: 22px; }
-  .skill-groups h3 { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); margin: 0 0 10px; }
-
-  /* BJJ */
-  .rank { display: grid; gap: 24px; }
-  @media (min-width: 720px) { .rank { grid-template-columns: 1fr 1fr; } }
-  .beltbar { height: 22px; border-radius: 4px; background: #121214; position: relative; margin: 6px 0 18px; border: 1px solid var(--line); }
-  .beltbar i { position: absolute; top: 0; bottom: 0; right: 28px; width: 64px; background: #c8261b; border-left: 3px solid #f4f1ea; border-right: 3px solid #f4f1ea; }
-  .beltbar i::before { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; width: 4px; background: #f4f1ea; }
-  .stats { align-self: start; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-  .stats div { padding: 16px; border-right: 1px solid var(--line); }
-  .stats div:last-child { border-right: 0; }
-  .stats b { display: block; font: 400 34px/1 var(--serif); }
-  .stats span { font-size: 13px; color: var(--muted); }
-  .lineage { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font-size: 14px; color: var(--muted); }
-  .lineage li { display: inline-flex; align-items: center; }
-  .lineage li + li::before { content: "→"; color: var(--accent); margin: 0 8px; }
-  .lineage strong { color: var(--ink); }
-  .lessons { display: grid; gap: 14px; margin-top: 28px; }
-  @media (min-width: 720px) { .lessons { grid-template-columns: repeat(3, 1fr); } }
-
-  /* Community */
-  .quote { font: 400 italic clamp(24px, 3.4vw, 32px)/1.3 var(--serif); margin: 0 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
-  .outlets { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
-  .outlets li::before { content: "— "; color: var(--accent); }
-
-  /* Books */
-  .books { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-  @media (min-width: 720px) { .books { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
-  .books li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .books b { font-weight: 600; }
-  .books span { color: var(--muted); font-size: 15px; }
-
-  /* Contact */
-  .contact { display: grid; gap: 14px; }
-  @media (min-width: 720px) { .contact { grid-template-columns: repeat(3, 1fr); } }
-  .contact .card { gap: 6px; }
-  .contact .value { font-size: 18px; font-weight: 600; word-break: break-word; text-decoration: none; }
-  .copy { background: none; border: 0; padding: 0; font: 600 14px var(--sans); color: var(--accent); cursor: pointer; align-self: flex-start; }
-
-  footer.site { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--faint); font-size: 14px; }
-  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-  footer.site a { text-decoration: none; }
-</style>
+<link rel="stylesheet" href="assets/css/site.css?v=2.0.0">
+<script>
+  (function (r) {
+    r.className = 'js';
+    try { var t = localStorage.getItem('theme'); if (t) r.setAttribute('data-theme', t); } catch (e) {}
+  })(document.documentElement);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site">
+<header class="site" id="siteHeader">
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="#top" aria-label="Dane Watts, back to top"><span class="belt" aria-hidden="true"></span>Dane Watts</a>
@@ -228,7 +43,7 @@
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a class="btn btn-primary" href="/Dane%20Watts%20Resume%202025.pdf" target="_blank" rel="noopener" style="height:40px;padding:0 14px">Résumé</a>
+        <a class="btn btn-primary btn-sm" href="/Dane%20Watts%20Resume%202025.pdf" target="_blank" rel="noopener">Résumé</a>
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -247,12 +62,14 @@
 </header>
 
 <main id="main">
-  <!-- Hero -->
+  <!-- Hero: the 3D belt-knot draws into #stage; without WebGL the CSS glow and ring show instead -->
   <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
         <p class="kicker">Oshawa, Ontario</p>
-        <h1>Dane<br>Watts<em>.</em></h1>
+        <h1><span class="ln"><span>Dane</span></span><span class="ln"><span>Watts<em>.</em></span></span></h1>
         <p class="lede">Builder, martial artist and perpetual student. I write <strong>secure, reliable software</strong>, run a small web agency, and coach on the mats.</p>
         <div class="cta">
           <a class="btn btn-primary" href="https://calendar.app.google/nbZSc4PuUv6BXNGJ7" target="_blank" rel="noopener">
@@ -269,16 +86,17 @@
         <div><dt>On the mats</dt><dd>1st Degree BJJ Black Belt<span>Under Justin Bruckmann</span></dd></div>
       </dl>
     </div>
+    <a class="scroll-cue" href="#work">Scroll</a>
   </section>
 
   <!-- Work -->
   <section class="block" id="work">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">01 · Work</span><h2>Where I've worked</h2></div>
+      <div class="sec-head rv"><span class="sec-num"><b>01</b> Work</span><h2>Where I've <em>worked</em></h2></div>
       <div class="sec-body">
-        <div class="aside"><p>Software for a living since 2022, after eight years leading maintenance crews in 24/7 rail operations.</p></div>
-        <ol class="roles">
-          <li class="role">
+        <div class="aside rv"><p>Software for a living since 2022, after eight years leading maintenance crews in 24/7 rail operations.</p></div>
+        <ol class="roles" id="roles">
+          <li class="role current rv">
             <div class="role-top"><h3>Software Deployment Engineer <span class="now">Current</span></h3><span class="when">2026 – now</span></div>
             <p class="org">NSSL</p>
             <ul>
@@ -286,7 +104,7 @@
               <li>Build release workflows that cut over without downtime.</li>
             </ul>
           </li>
-          <li class="role">
+          <li class="role rv">
             <div class="role-top"><h3>Frontend Web Developer</h3><span class="when">2022 – 2026</span></div>
             <p class="org">Jonas Club Software · Markham, ON</p>
             <ul>
@@ -297,7 +115,7 @@
               <li>Led a refactor of legacy front-end code to React and worked with security and DevOps on OWASP remediation.</li>
             </ul>
           </li>
-          <li class="role">
+          <li class="role current rv">
             <div class="role-top"><h3>Founder</h3><span class="when">2024 – now</span></div>
             <p class="org">Epic Expressions &amp; Durham Web Design · Oshawa, ON</p>
             <ul>
@@ -305,7 +123,7 @@
               <li>Built the operations platform that runs the business: invoicing, tax records, monitoring and daily reports.</li>
             </ul>
           </li>
-          <li class="role">
+          <li class="role rv">
             <div class="role-top"><h3>Mechanical Supervisor</h3><span class="when">2013 – 2021</span></div>
             <p class="org">CN Rail · MAC Yard, Vaughan, ON · promoted from Mechanical Technician</p>
             <ul>
@@ -322,24 +140,28 @@
   <!-- Building -->
   <section class="block" id="building">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">02 · Building</span><h2>Things I've built</h2></div>
-      <div class="cards">
-        <article class="card">
+      <div class="sec-head rv"><span class="sec-num"><b>02</b> Building</span><h2>Things I've <em>built</em></h2></div>
+      <div class="cards build">
+        <article class="card tilt rv">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
           <span class="tag">Agency</span>
           <h3>Durham Web Design</h3>
           <p>My web studio for small businesses and community groups in Durham Region: design, build, hosting and ongoing care.</p>
           <a class="more" href="https://durhamweb.design" target="_blank" rel="noopener">durhamweb.design →</a>
         </article>
-        <article class="card">
+        <article class="card tilt rv" style="--d:.08s">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3"/></svg></span>
           <span class="tag">Client site</span>
           <h3>GM Salaried Retirees</h3>
           <p>An accessible community site and meeting calendar for retired GM Canada salaried employees, built for older readers first.</p>
           <a class="more" href="https://gmsalariedretirees.com" target="_blank" rel="noopener">gmsalariedretirees.com →</a>
         </article>
-        <article class="card">
+        <article class="card tilt rv" style="--d:.16s">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
           <span class="tag">Internal platform</span>
           <h3>Epic OS</h3>
           <p>A private operations system for my business: tax ledger, recurring bills, client billing, server monitoring and a 7 AM Slack report. Self-hosted, behind sign-in.</p>
+          <span class="lock">Private · behind sign-in</span>
         </article>
       </div>
     </div>
@@ -348,10 +170,10 @@
   <!-- Education -->
   <section class="block" id="education">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">03 · Education</span><h2>Always studying</h2></div>
+      <div class="sec-head rv"><span class="sec-num"><b>03</b> Education</span><h2>Always <em>studying</em></h2></div>
       <div class="sec-body">
-        <div class="aside"><p>Studying part-time alongside full-time work and family since 2020.</p></div>
-        <div>
+        <div class="aside rv"><p>Studying part-time alongside full-time work and family since 2020.</p></div>
+        <div class="rv">
           <p class="degree">Bachelor of Science in Computing &amp; Information Systems</p>
           <p class="muted">Athabasca University · 2021 – present, expected 2027 · bridged from the University Certificate in Computing &amp; Information Systems</p>
           <ul class="courses" aria-label="Completed and current courses">
@@ -366,7 +188,7 @@
             <li><code>ENGL 255</code><span>Introductory Composition</span></li>
           </ul>
 
-          <div class="skill-groups" style="margin-top:36px">
+          <div class="skill-groups">
             <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>JavaScript</li><li>SQL</li><li>C#</li><li>Java</li><li>C++</li><li>HTML &amp; CSS</li><li>Bash</li></ul></div>
             <div><h3>Frameworks &amp; tools</h3><ul class="chips"><li>React</li><li>.NET</li><li>Flask</li><li>REST APIs</li><li>Git</li><li>WordPress</li><li>Figma</li><li>SAP</li></ul></div>
             <div><h3>Cloud, data &amp; security</h3><ul class="chips"><li>Microsoft Azure</li><li>Linux servers</li><li>PostgreSQL</li><li>MySQL / MariaDB</li><li>SQL Server</li><li>OAuth 2.0 &amp; JWT</li><li>IAM &amp; RBAC</li><li>TLS</li><li>OWASP</li><li>WCAG 2.1 AA</li></ul></div>
@@ -377,28 +199,28 @@
   </section>
 
   <!-- Jiu-Jitsu -->
-  <section class="block" id="jiujitsu">
+  <section class="block bjj" id="jiujitsu">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">04 · Jiu-Jitsu</span><h2>The gentle art</h2></div>
+      <div class="sec-head rv"><span class="sec-num"><b>04</b> Jiu-Jitsu</span><h2>The gentle <em>art</em></h2></div>
       <div class="rank">
-        <div>
-          <div class="beltbar" role="img" aria-label="Black belt with one degree stripe"><i></i></div>
+        <div class="rv">
+          <div class="belt3d"><div class="beltbar" id="beltbar" role="img" aria-label="Black belt with one degree stripe"><i></i></div></div>
           <p><strong>1st Degree Brazilian Jiu-Jitsu Black Belt</strong>, promoted to black belt in December 2019 by Justin Bruckmann, a Canadian MMA pioneer, former professional fighter and coach.</p>
           <p class="muted">Nothing was handed out. Every stripe came from thousands of live rounds. These days the job is as much coaching teammates as training.</p>
           <ol class="lineage" aria-label="Black belt lineage">
             <li>Mitsuyo Maeda</li><li>Carlos Gracie</li><li>Helio Gracie</li><li>Álvaro Barreto</li><li>Sylvio Behring</li><li>Shah Franco</li><li>Justin Bruckmann</li><li><strong>Dane Watts</strong></li>
           </ol>
         </div>
-        <div class="stats" aria-label="Jiu-jitsu at a glance">
-          <div><b>15+</b><span>years on the mats</span></div>
-          <div><b>2019</b><span>black belt</span></div>
+        <div class="stats rv" style="--d:.1s" aria-label="Jiu-jitsu at a glance">
+          <div><b data-count="15" data-suffix="+">15+</b><span>years on the mats</span></div>
+          <div><b data-count="2019" data-from="2000">2019</b><span>black belt</span></div>
           <div><b>1st</b><span>degree</span></div>
         </div>
       </div>
       <div class="lessons">
-        <article class="card"><h3>Calm under pressure</h3><p>When someone heavy is crushing your frames, panic loses. You breathe and work the escape. That calm carries over when production systems misbehave.</p></article>
-        <article class="card"><h3>Leverage beats force</h3><p>Jiu-jitsu is built on finding the fulcrum. In engineering too, the right point of leverage solves what raw effort can't.</p></article>
-        <article class="card"><h3>Always a student</h3><p>Rank means committing to keep learning. Every session teaches something, and ego doesn't help on the mats or in code.</p></article>
+        <article class="card tilt rv"><span class="n" aria-hidden="true">i.</span><h3>Calm under pressure</h3><p>When someone heavy is crushing your frames, panic loses. You breathe and work the escape. That calm carries over when production systems misbehave.</p></article>
+        <article class="card tilt rv" style="--d:.08s"><span class="n" aria-hidden="true">ii.</span><h3>Leverage beats force</h3><p>Jiu-jitsu is built on finding the fulcrum. In engineering too, the right point of leverage solves what raw effort can't.</p></article>
+        <article class="card tilt rv" style="--d:.16s"><span class="n" aria-hidden="true">iii.</span><h3>Always a student</h3><p>Rank means committing to keep learning. Every session teaches something, and ego doesn't help on the mats or in code.</p></article>
       </div>
     </div>
   </section>
@@ -406,10 +228,10 @@
   <!-- Community -->
   <section class="block" id="community">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">05 · Community</span><h2>Showing up</h2></div>
+      <div class="sec-head rv"><span class="sec-num"><b>05</b> Community</span><h2>Showing <em>up</em></h2></div>
       <div class="sec-body">
-        <div class="aside"><p>Durham Region, July 2019.</p></div>
-        <div>
+        <div class="aside rv"><p>Durham Region, July 2019.</p></div>
+        <div class="rv">
           <p class="quote">When tragedy hits your community, standing on the sidelines isn't an option.</p>
           <p>In July 2019, my friend Nichole McWatters of Oshawa lost her life at Frenchman's Bay in Pickering, after swimming out to save her six-year-old son, who was carried safely to shore. I organized a community fund to support her son's care and education. Durham Region rallied behind it, and it raised more than <strong>$18,000</strong>.</p>
           <ul class="outlets" aria-label="Covered by">
@@ -423,14 +245,14 @@
   <!-- Interests & reading -->
   <section class="block" id="reading">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">06 · Off the clock</span><h2>Interests &amp; reading</h2></div>
+      <div class="sec-head rv"><span class="sec-num"><b>06</b> Off the clock</span><h2>Interests &amp; <em>reading</em></h2></div>
       <div class="sec-body">
-        <div class="aside">
+        <div class="aside rv">
           <ul class="chips" aria-label="Interests">
             <li>AI &amp; agents</li><li>SpaceX &amp; rocketry</li><li>Linux &amp; security</li><li>Astronomy</li><li>Strength &amp; mobility</li><li>Clean software</li>
           </ul>
         </div>
-        <ul class="books">
+        <ul class="books rv">
           <li><b>Designing Data-Intensive Applications</b> <span>· Martin Kleppmann. Reliability when the network fails.</span></li>
           <li><b>Liftoff</b> <span>· Eric Berger. SpaceX's early days and refusing to quit.</span></li>
           <li><b>The Pragmatic Programmer</b> <span>· David Thomas &amp; Andrew Hunt. Software as a craft.</span></li>
@@ -445,23 +267,26 @@
   <!-- Contact -->
   <section class="block" id="contact">
     <div class="wrap">
-      <div class="sec-head"><span class="sec-num">07 · Contact</span><h2>Let's talk</h2></div>
-      <p class="muted" style="max-width:60ch;margin-bottom:28px">Software, security, AI, space, books or a round on the mats, I'm happy to talk. The fastest way is to book a time.</p>
-      <div class="contact">
-        <div class="card">
-          <span class="tag">Calendar</span>
-          <a class="value" href="https://calendar.app.google/nbZSc4PuUv6BXNGJ7" target="_blank" rel="noopener">Book a 1-on-1 →</a>
-          <span class="muted" style="font-size:14px">Google appointment booking</span>
-        </div>
-        <div class="card">
-          <span class="tag">Email</span>
-          <a class="value" href="mailto:wattsd1985@gmail.com">wattsd1985@gmail.com</a>
-          <button class="copy" type="button" data-copy="wattsd1985@gmail.com">Copy address</button>
-        </div>
-        <div class="card">
-          <span class="tag">Phone</span>
-          <a class="value" href="tel:+12899289013">289-928-9013</a>
-          <span class="muted" style="font-size:14px">Oshawa · Eastern Time</span>
+      <div class="contact-band rv">
+        <span class="sec-num" style="color:inherit;opacity:.7"><b>07</b> Contact</span>
+        <h2 style="margin-top:14px">Let's <em>talk</em></h2>
+        <p class="intro">Software, security, AI, space, books or a round on the mats, I'm happy to talk. The fastest way is to book a time.</p>
+        <div class="contact">
+          <div class="item">
+            <span class="tag">Calendar</span>
+            <a class="value" href="https://calendar.app.google/nbZSc4PuUv6BXNGJ7" target="_blank" rel="noopener">Book a 1-on-1 →</a>
+            <span class="sub">Google appointment booking</span>
+          </div>
+          <div class="item">
+            <span class="tag">Email</span>
+            <a class="value" href="mailto:wattsd1985@gmail.com">wattsd1985@gmail.com</a>
+            <button class="copy" type="button" data-copy="wattsd1985@gmail.com">Copy address</button>
+          </div>
+          <div class="item">
+            <span class="tag">Phone</span>
+            <a class="value" href="tel:+12899289013">289-928-9013</a>
+            <span class="sub">Oshawa · Eastern Time</span>
+          </div>
         </div>
       </div>
     </div>
@@ -479,35 +304,7 @@
   </div>
 </footer>
 
-<script>
-  (function () {
-    var root = document.documentElement;
-    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-    document.getElementById('themeBtn').addEventListener('click', function () {
-      var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
-        : window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var next = dark ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-    var btn = document.getElementById('menuBtn'), drawer = document.getElementById('drawer');
-    btn.addEventListener('click', function () {
-      var open = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    drawer.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { drawer.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-    });
-    document.querySelectorAll('[data-copy]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var t = b.getAttribute('data-copy'), label = b.textContent;
-        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
-          b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = label; }, 1600);
-        }, function () { window.location.href = 'mailto:' + t; });
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  })();
-</script>
+<script src="assets/js/site.js?v=2.0.0" defer></script>
+<script src="assets/js/hero-3d.js?v=2.0.0" defer></script>
 </body>
 </html>
