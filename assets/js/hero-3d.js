@@ -56,7 +56,7 @@
     'varying float vAlpha;',
     'void main() {',
     '  float d = length(gl_PointCoord - 0.5);',
-    '  float a = smoothstep(0.5, 0.0, d);',
+    '  float a = 1.0 - smoothstep(0.0, 0.5, d);',
     '  a *= a;',
     '  if (a < 0.01) discard;',
     '  gl_FragColor = vec4(vColor, a * vAlpha * uOpacity);',
@@ -180,12 +180,12 @@
     if (mq.addEventListener) mq.addEventListener('change', applyTheme);
 
     // ---- Layout: knot sits right of the headline on wide screens, above it on phones ----
-    var lastW = 0, lastH = 0;
+    var lastW = 0, lastH = 0, coarse = window.matchMedia('(pointer: coarse)').matches;
     function size() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
       // Phones resize the viewport when the address bar slides in and out while scrolling.
       // Ignore those small height-only changes so the scene doesn't jump.
-      if (w === lastW && Math.abs(h - lastH) < 160 && lastH) return;
+      if (coarse && w === lastW && Math.abs(h - lastH) < 160 && lastH) return;
       lastW = w; lastH = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix();

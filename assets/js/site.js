@@ -1,6 +1,7 @@
 // danewatts.com v2 — page behaviour: theme, menu, header, reveals, timeline fill, card tilt, counters, copy.
 (function () {
   var root = document.documentElement;
+  root.classList.add('rv-ready'); // reveal animations only switch on once this script runs
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -43,15 +44,15 @@
 
   var links = {};
   document.querySelectorAll('nav.main a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  function clearNav() { Object.keys(links).forEach(function (k) { links[k].classList.remove('on'); links[k].removeAttribute('aria-current'); }); }
 
   if ('IntersectionObserver' in window) {
     var navObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var a = links[e.target.id]; if (!a) return;
-        if (e.isIntersecting) {
-          Object.keys(links).forEach(function (k) { links[k].classList.remove('on'); links[k].removeAttribute('aria-current'); });
-          a.classList.add('on'); a.setAttribute('aria-current', 'true');
-        }
+        if (!e.isIntersecting) return;
+        clearNav();
+        var a = links[e.target.id];
+        if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'true'); }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('main section[id]').forEach(function (s) { navObs.observe(s); });
@@ -102,15 +103,27 @@
     });
   }
 
-  // Logo / "back to top": always scroll right to the top, even when the address already ends in #top
+  // Logo / "back to top": always scroll right to the top, even when the address already ends in #top.
+  // Ctrl/Cmd/Shift/middle-click keep their normal browser behaviour.
   document.querySelectorAll('a[href="#top"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       drawer.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
       if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }
-      var h1 = document.querySelector('.hero h1');
-      if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Move keyboard focus to the name only once the scroll has finished, so nothing interrupts it.
+      var done = false;
+      function arrive() {
+        if (done) return; done = true;
+        window.removeEventListener('scrollend', arrive);
+        if (window.scrollY > 2) window.scrollTo(0, 0); // belt and braces: land exactly at the top
+        onScroll(); clearNav();
+        var h1 = document.querySelector('.hero h1');
+        if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+      }
+      if ('onscrollend' in window) window.addEventListener('scrollend', arrive);
+      setTimeout(arrive, reduce ? 0 : 1200);
     });
   });
 
