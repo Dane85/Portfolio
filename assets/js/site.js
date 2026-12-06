@@ -102,6 +102,18 @@
     });
   }
 
+  // Logo / "back to top": always scroll right to the top, even when the address already ends in #top
+  document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      drawer.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }
+      var h1 = document.querySelector('.hero h1');
+      if (h1) { h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+    });
+  });
+
   // Copy email
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {

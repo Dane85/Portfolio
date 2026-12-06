@@ -167,8 +167,11 @@
       uni.uOpacity.value = (dark ? 0.95 : 0.85) * (narrow ? 0.6 : 1);
       suni.uOpacity.value = dark ? 0.75 : 0.35;
       lineMat.color.set(dark ? 0xff5d4f : 0xb42318); lineMat.opacity = dark ? 0.22 : 0.16;
-      mat.blending = blend; stars.material.blending = blend;
-      mat.needsUpdate = true; stars.material.needsUpdate = true;
+      // Only rebuild the materials when the blend mode really changes (a rebuild recompiles shaders and stutters).
+      if (mat.blending !== blend) {
+        mat.blending = blend; stars.material.blending = blend;
+        mat.needsUpdate = true; stars.material.needsUpdate = true;
+      }
       if (reduce) draw();
     }
     applyTheme();
@@ -177,8 +180,13 @@
     if (mq.addEventListener) mq.addEventListener('change', applyTheme);
 
     // ---- Layout: knot sits right of the headline on wide screens, above it on phones ----
+    var lastW = 0, lastH = 0;
     function size() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      // Phones resize the viewport when the address bar slides in and out while scrolling.
+      // Ignore those small height-only changes so the scene doesn't jump.
+      if (w === lastW && Math.abs(h - lastH) < 160 && lastH) return;
+      lastW = w; lastH = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix();
       var wide = w / h > 1.1;
