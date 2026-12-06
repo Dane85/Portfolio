@@ -106,7 +106,9 @@ nav.main a:hover, nav.main a.on { color: var(--ink); background: color-mix(in sr
   padding: 110px 0 28px; overflow: hidden; isolation: isolate;
 }
 /* Fallback art when there is no WebGL: a soft red glow and a ring, drawn in CSS. */
-.stage { position: absolute; inset: 0; z-index: -1; }
+.stage { position: absolute; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: -1;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+.hero h1:focus { outline: none; }
 .stage::before {
   content: ""; position: absolute; inset: 0;
   background:
