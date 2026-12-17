@@ -144,6 +144,10 @@ h1 .ln + .ln > span { animation-delay: .12s; }
 .hero-copy { max-width: 760px; }
 .lede { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.5; color: var(--muted); margin: 0 0 30px; max-width: 36ch; animation: fade 1s .35s both; }
 .lede strong { color: var(--ink); font-weight: 600; }
+/* Portrait beside the intro line. The photo has its own black backdrop, so it reads the same in both themes. */
+.hero-intro { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 26px); margin: 0 0 30px; animation: fade 1s .35s both; }
+.hero-intro .lede { margin: 0; animation: none; }
+.portrait { flex: none; width: clamp(84px, 11vw, 124px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: #060709; border: 1px solid var(--line); box-shadow: 0 0 0 5px var(--glass), 0 16px 36px -18px rgba(0, 0, 0, .6); }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; animation: fade 1s .5s both; }
 @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
 
